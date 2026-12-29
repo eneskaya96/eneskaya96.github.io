@@ -1,193 +1,172 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ASEN Games</title>
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 40px 20px; background: #f8f8f8; color: #333; }
-        h1 { font-size: 28px; margin-bottom: 4px; }
-        .subtitle { color: #666; margin-bottom: 32px; }
-        .app { background: white; border-radius: 16px; padding: 20px; margin-bottom: 16px; display: flex; align-items: center; gap: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-        .app-icon { width: 64px; height: 64px; border-radius: 14px; }
-        .app-info h3 { margin: 0 0 4px; font-size: 18px; }
-        .app-info p { margin: 0; color: #666; font-size: 14px; }
-        .app-link { display: inline-block; margin-top: 8px; color: #007AFF; text-decoration: none; font-size: 14px; font-weight: 500; }
-        .contact { background: white; border-radius: 16px; padding: 20px; margin-top: 32px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-        .contact h2 { font-size: 20px; margin: 0 0 12px; }
-        .contact p { margin: 4px 0; color: #666; font-size: 14px; }
-        .contact a { color: #007AFF; text-decoration: none; }
-        footer { margin-top: 40px; text-align: center; color: #999; font-size: 12px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASEN Games</title>
+<meta name="description" content="17 small mobile games by Enes Kaya: glass, buses, boats, engines, snow and more. On Google Play and the App Store.">
+<meta property="og:title" content="ASEN Games"><meta property="og:description" content="Pick a game up and throw it. 17 small mobile games by Enes Kaya."><meta property="og:type" content="website"><meta property="og:url" content="https://eneskaya96.github.io/"><meta property="og:image" content="https://eneskaya96.github.io/site/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffd21f">
+<link rel="icon" href="site/i-glass.webp">
+<link rel="preload" href="site/cube.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:glass;font-weight:100 900;font-display:swap;src:url(site/glass.woff2)}
+@font-face{font-family:army;font-weight:100 900;font-display:swap;src:url(site/army.woff2)}
+@font-face{font-family:boat;font-weight:100 900;font-display:swap;src:url(site/boat.woff2)}
+@font-face{font-family:fg;font-weight:100 900;font-display:swap;src:url(site/fg.woff2)}
+@font-face{font-family:lift;font-weight:100 900;font-display:swap;src:url(site/lift.woff2)}
+@font-face{font-family:engine;font-weight:100 900;font-display:swap;src:url(site/engine.woff2)}
+@font-face{font-family:descent;font-weight:100 900;font-display:swap;src:url(site/descent.woff2)}
+@font-face{font-family:kaan;font-weight:100 900;font-display:swap;src:url(site/kaan.woff2)}
+@font-face{font-family:tidy;font-weight:100 900;font-display:swap;src:url(site/tidy.woff2)}
+@font-face{font-family:cube;font-weight:100 900;font-display:swap;src:url(site/cube.woff2)}
+@font-face{font-family:Outfit;font-weight:500;font-display:swap;src:url(site/text5.woff2)}
+@font-face{font-family:Outfit;font-weight:700;font-display:swap;src:url(site/text7.woff2)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:500 18px/1.45 Outfit,system-ui,sans-serif;color:#17130a;background:#fff;overflow-x:hidden}
+img{display:block}a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:8px}
+.hero{position:relative;height:min(100svh,900px);min-height:600px;background:#ffd21f;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,4vw,56px);position:relative;z-index:2;font-weight:700}
+.top b{font:900 22px/1 cube,sans-serif}.top nav{display:flex;gap:22px}.top nav a{text-decoration:none;padding:8px 0}.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.hero h1{font:900 clamp(48px,10.2vw,148px)/.9 cube,sans-serif;letter-spacing:-.035em;padding:clamp(8px,2vh,28px) clamp(18px,4vw,56px) 0;max-width:12ch;position:relative;z-index:0}
+.hero .sub{padding:18px clamp(18px,4vw,56px) 0;max-width:33em;font-size:clamp(17px,1.6vw,21px)}
+#pile{position:absolute;inset:0;z-index:1;pointer-events:none}
+.ic{position:absolute;left:0;top:0;width:var(--s);height:var(--s);pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;will-change:transform}
+.ic:active{cursor:grabbing}.ic img{width:100%;height:100%;border-radius:23%;box-shadow:0 10px 18px -8px #6b4c0099}
+.still #pile{inset:auto 0 24px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.still .ic{position:static}
+.games{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;padding:16px;background:#fff}
+.tile{position:relative;overflow:hidden;border-radius:32px;background:var(--bg);color:var(--ink);grid-column:span 6;height:clamp(480px,44vw,620px);scroll-margin:16px;display:flex}
+.tile.full,.tile.wide{grid-column:1/-1}.tile.a{grid-column:span 7}.tile.b{grid-column:span 5}
+.say{position:relative;z-index:2;padding:clamp(24px,3vw,44px);width:52%;display:flex;flex-direction:column;align-items:flex-start}
+.tile.full .say{width:44%;justify-content:center}.tile.b .say{width:54%;padding-right:12px}.tile.a .say{width:41%;padding-right:12px}
+.tile h2{font-family:var(--f),sans-serif;font-weight:900;font-size:clamp(40px,4.7vw,76px);line-height:.95;text-wrap:balance}
+.tile.full h2{font-size:clamp(44px,6.4vw,104px)}
+#glass h2{font-size:clamp(34px,5vw,78px);line-height:1.02}#engine h2{font-size:clamp(28px,3.1vw,50px)}#lift h2{font-size:clamp(38px,4.2vw,68px)}#tidy h2{font-size:clamp(28px,3vw,50px)}#boat h2{font-size:clamp(44px,4.6vw,76px);line-height:.92}#descent h2{font-size:clamp(58px,9vw,150px)}#kaan h2{font-size:clamp(60px,9.5vw,160px);line-height:.84}
+.tile p{margin-top:18px;max-width:24em;font-size:clamp(16px,1.35vw,19px)}
+.gos{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.tile:not(.full):not(.wide) .gos{margin-top:auto;padding-top:20px}
+.go{display:inline-block;padding:13px 22px 14px;border-radius:99px;background:var(--ac);color:var(--bg);font-weight:700;font-size:17px;line-height:1.2;text-decoration:none;white-space:nowrap;transition:transform .18s}
+#descent .go,#kaan .go,#engine .go,#army .go,#bouncy .go,#tidy .go,#glass .go{color:#1a1420}#boat .go,#junction .go,#lift .go,#cube .go{color:#fff}
+.go:hover{transform:translateY(-3px)}.go:active{transform:none}
+.phs{position:absolute;right:0;top:0;bottom:0;width:48%}.full .phs{width:56%}.b .phs{width:48%}
+.ph{position:absolute;width:clamp(190px,19.5vw,290px);height:auto;border-radius:clamp(22px,2.2vw,32px);box-shadow:0 0 0 6px #14121a,0 34px 50px -18px #0009;transition:transform .55s cubic-bezier(.2,1.5,.4,1)}
+.n1 .ph{left:8%;top:13%;transform:rotate(5deg)}
+.n2 .ph:nth-child(1){right:7%;top:9%;transform:rotate(6deg);z-index:1}.n2 .ph:nth-child(2){right:42%;top:32%;transform:rotate(-7deg)}
+.n3 .ph{top:12%;left:34%}.n3 .ph:nth-child(1){z-index:2;transform:rotate(-2deg)}.n3 .ph:nth-child(2){left:3%;top:27%;transform:rotate(-11deg)}.n3 .ph:nth-child(3){left:65%;top:24%;transform:rotate(8deg)}
+@media(hover:hover){.tile:hover .n1 .ph{transform:translateY(-26px) rotate(-3deg)}.tile:hover .n2 .ph:nth-child(1){transform:translateY(-14px) rotate(10deg)}.tile:hover .n2 .ph:nth-child(2){transform:translateY(-34px) rotate(-12deg)}.tile:hover .n3 .ph:nth-child(1){transform:translateY(-18px) rotate(1deg)}.tile:hover .n3 .ph:nth-child(2){transform:translate(-14px,-22px) rotate(-16deg)}.tile:hover .n3 .ph:nth-child(3){transform:translate(12px,-22px) rotate(13deg)}}
+.sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}.wide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#2b2350e6,#2b235099 28%,#2b235000 46%)}.wide .say{justify-content:flex-end;width:min(560px,100%)}
+.more{padding:clamp(48px,7vw,96px) clamp(18px,4vw,56px)}.more h2,.hi h2{font:900 clamp(34px,4.6vw,64px)/1 cube,sans-serif;letter-spacing:-.025em}
+.more ul{list-style:none;padding:0;margin-top:32px;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:26px 32px}
+.more a{display:flex;gap:18px;align-items:center;text-decoration:none}.more img{width:92px;height:92px;border-radius:23%;box-shadow:0 8px 16px -8px #0006;transition:transform .35s cubic-bezier(.2,1.6,.4,1)}.more a:hover img{transform:rotate(-8deg) scale(1.08)}.more b{display:block;font-size:20px;font-weight:700}.more span{color:#544c3b;line-height:1.35}.more b{color:#17130a}.more li{scroll-margin:120px}
+.hi{background:#ffd21f;padding:clamp(48px,7vw,96px) clamp(18px,4vw,56px) 32px}.hi p{margin-top:16px;max-width:34em}.hi .mail{display:inline-block;margin-top:22px;font-size:clamp(19px,2.6vw,34px);font-weight:700;text-underline-offset:6px;overflow-wrap:anywhere}
+footer{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:clamp(48px,7vw,96px);font-size:16px}
+.hit{animation:hit .7s}@keyframes hit{30%{transform:scale(1.025)}}
+@media(max-width:1000px){
+ .top nav a:first-child{display:none}
+ .hero{min-height:620px}
+ .games{gap:12px;padding:12px}
+ .tile,.tile.a,.tile.b,.tile.full,.tile.wide{grid-column:1/-1;height:auto;display:block;border-radius:28px}
+ .say,.tile.full .say,.tile.a .say,.tile.b .say{width:100%;padding:28px 24px 0}.tile h2,.tile.full h2{font-size:clamp(44px,13vw,72px)}#glass h2{font-size:clamp(34px,10.2vw,58px)}#engine h2{font-size:clamp(38px,11.5vw,64px)}#descent h2,#kaan h2,#boat h2{font-size:clamp(60px,18.5vw,110px)}#tidy h2{font-size:clamp(40px,12vw,68px)}
+ .phs,.full .phs,.b .phs{position:relative;width:100%;height:min(98vw,470px);margin-top:30px}
+ .ph{width:min(48vw,240px)}.n1 .ph{left:26%;top:3%}.n2 .ph:nth-child(1){right:8%;top:4%}.n2 .ph:nth-child(2){right:47%;top:15%}.n3 .ph{left:26%;top:3%}.n3 .ph:nth-child(2){left:-7%;top:14%}.n3 .ph:nth-child(3){left:60%;top:13%}
+ .tile.wide{height:620px;display:flex}.wide .say{padding-bottom:28px}.wide::after{background:linear-gradient(0deg,#2b2350 24%,#2b235000 62%)}.sky{object-position:59% 50%;height:78%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
-    <h1>ASEN Games</h1>
-    <p class="subtitle">Mobile puzzle games by Enes Kaya</p>
-
-    <div class="app">
-        <img class="app-icon" src="icons/glassdemolish.png" alt="Glass Demolish">
-        <div class="app-info">
-            <h3>Glass Demolish</h3>
-            <p>3D glass-smashing puzzle. Aim, throw steel balls and shatter 100 levels!</p>
-            <a class="app-link" href="https://apps.apple.com/app/glass-demolish/id6852032582">Download on App Store &rarr;</a><br>
-            <a class="app-link" href="https://play.google.com/store/apps/details?id=com.eneskaya.glassdemolish">Get it on Google Play &rarr;</a>
-        </div>
-    </div>
-
-    <div class="app">
-        <img class="app-icon" src="icons/armysplit.png" alt="Army Split">
-        <div class="app-info">
-            <h3>Army Split</h3>
-            <p>Split your tin army, multiply it at the gates and beat wind-up robots. 100 levels!</p>
-            <a class="app-link" href="https://play.google.com/store/apps/details?id=com.eneskaya.armysplit">Get it on Google Play &rarr;</a>
-        </div>
-    </div>
-
-    <div class="app">
-        <img class="app-icon" src="icons/boatphysicslab.png" alt="Boat Physics Lab">
-        <div class="app-info">
-            <h3>Boat Physics Lab</h3>
-            <p>Load cargo, balance ships and sink them in 100 water physics puzzles.</p>
-            <a class="app-link" href="https://play.google.com/store/apps/details?id=com.eneskaya.boatphysicslab">Get it on Google Play &rarr;</a>
-        </div>
-    </div>
-
-    <div class="app">
-        <img class="app-icon" src="icons/bouncybus.png" alt="Bouncy Bus">
-        <div class="app-info">
-            <h3>Bouncy Bus</h3>
-            <p>Tap chubby toy buses, match passenger colors and clear 100 bouncy levels.</p>
-            <a class="app-link" href="https://play.google.com/store/apps/details?id=com.eneskaya.busdispatch">Get it on Google Play &rarr;</a>
-        </div>
-    </div>
-
-    <div class="app">
-        <img class="app-icon" src="icons/busjunction.png" alt="Bus Junction">
-        <div class="app-info">
-            <h3>Bus Junction</h3>
-            <p>Tap the queue, fill the buses and clear 100 stops in the fewest taps.</p>
-            <a class="app-link" href="https://play.google.com/store/apps/details?id=com.eneskaya.busjunction">Get it on Google Play &rarr;</a>
-        </div>
-    </div>
-
-    <div class="app">
-        <img class="app-icon" src="icons/elevatorroute.png" alt="Elevator Route">
-        <div class="app-info">
-            <h3>Elevator Route</h3>
-            <p>Plan the lift stops and move everyone in the fewest floors. 100 levels!</p>
-            <a class="app-link" href="https://play.google.com/store/apps/details?id=com.eneskaya.elevatorroute">Get it on Google Play &rarr;</a>
-        </div>
-    </div>
-
-    <div class="app">
-        <img class="app-icon" src="icons/enginechallenge.png" alt="Engine Challenge">
-        <div class="app-info">
-            <h3>Engine Challenge</h3>
-            <p>Start, rev and tune five cutaway engines in 100 hands-on tests.</p>
-            <a class="app-link" href="https://play.google.com/store/apps/details?id=com.eneskaya.enginechallenge">Get it on Google Play &rarr;</a>
-        </div>
-    </div>
-
-    <div class="app">
-        <img class="app-icon" src="icons/everythinginitsplace.png" alt="Everything in Its Place">
-        <div class="app-info">
-            <h3>Everything in Its Place</h3>
-            <p>Put every item where it belongs and turn 100 messy 3D rooms tidy.</p>
-            <a class="app-link" href="https://play.google.com/store/apps/details?id=com.eneskaya.tidyhome">Get it on Google Play &rarr;</a>
-        </div>
-    </div>
-
-    <div class="app">
-        <img class="app-icon" src="icons/firstdescent.png" alt="First Descent">
-        <div class="app-info">
-            <h3>First Descent</h3>
-            <p>Snowboard down five real mountains in Türkiye, from Erciyes to Kartalkaya.</p>
-            <a class="app-link" href="https://play.google.com/store/apps/details?id=com.eneskaya.firstdescent">Get it on Google Play &rarr;</a>
-        </div>
-    </div>
-
-    <div class="app">
-        <img class="app-icon" src="icons/kaanankara.png" alt="KAAN Ankara">
-        <div class="app-info">
-            <h3>KAAN Ankara</h3>
-            <p>Free flight over Ankara by day, sunset or night. In Turkish.</p>
-            <a class="app-link" href="https://play.google.com/store/apps/details?id=com.eneskaya.kaanankara">Get it on Google Play &rarr;</a>
-        </div>
-    </div>
-
-    <div class="app">
-        <img class="app-icon" src="icons/pluckacube.png" alt="Pluck a Cube">
-        <div class="app-info">
-            <h3>Pluck a Cube</h3>
-            <p>Spin 3D voxel objects, pick a box and pluck the cubes. 100 puzzles!</p>
-            <a class="app-link" href="https://play.google.com/store/apps/details?id=com.eneskaya.cubeharvest">Get it on Google Play &rarr;</a>
-        </div>
-    </div>
-
-    <div class="app">
-        <img class="app-icon" src="icons/knitwell.png" alt="KnitWell">
-        <div class="app-info">
-            <h3>KnitWell: Cozy Puzzle Game</h3>
-            <p>Cozy knitting puzzle game. Match yarn colors, fill patterns, relax and create!</p>
-            <a class="app-link" href="https://apps.apple.com/us/app/knitwell-cozy-puzzle-game/id6761546746">Download on App Store &rarr;</a>
-        </div>
-    </div>
-
-    <div class="app">
-        <img class="app-icon" src="icons/blockrush.png" alt="Block Rush Puzzle">
-        <div class="app-info">
-            <h3>Block Rush Puzzle</h3>
-            <p>Fast-paced block puzzle game. Drag & drop pieces, clear rows, beat the clock!</p>
-            <a class="app-link" href="https://apps.apple.com/app/block-rush-puzzle/id6760626142">Download on App Store &rarr;</a>
-        </div>
-    </div>
-
-    <div class="app">
-        <img class="app-icon" src="icons/magicsort.png" alt="Magic Sort Game">
-        <div class="app-info">
-            <h3>Magic Sort Game</h3>
-            <p>Underwater color-sorting puzzle. Pour liquids, sort tubes, explore 500 levels!</p>
-            <a class="app-link" href="https://apps.apple.com/app/magic-sort-game/id6760911538">Download on App Store &rarr;</a>
-        </div>
-    </div>
-
-    <div class="app">
-        <img class="app-icon" src="icons/sudoku.png" alt="Sudoku M">
-        <div class="app-info">
-            <h3>Sudoku M</h3>
-            <p>Premium Sudoku with editorial design. Multiple difficulties, daily puzzles, dark mode.</p>
-            <a class="app-link" href="https://apps.apple.com/app/sudoku-m/id6761299359">Download on App Store &rarr;</a>
-        </div>
-    </div>
-
-    <div class="app">
-        <img class="app-icon" src="icons/arrowdash.png" alt="Arrow Dash">
-        <div class="app-info">
-            <h3>Arrow Dash</h3>
-            <p>Strategic puzzle adventure. Tap glowing arrows to clear the grid across 320 levels!</p>
-            <a class="app-link" href="https://apps.apple.com/app/arrow-dash/id6761665063">Download on App Store &rarr;</a>
-        </div>
-    </div>
-
-    <div class="app">
-        <img class="app-icon" src="icons/puzzlesnap.png" alt="PuzzleSnapp">
-        <div class="app-info">
-            <h3>PuzzleSnapp</h3>
-            <p>Cozy card-matching puzzle. Slide, snap and relax across 4 seasonal worlds!</p>
-            <a class="app-link" href="https://apps.apple.com/us/app/puzzlesnapp/id6761785378">Download on App Store &rarr;</a>
-        </div>
-    </div>
-
-    <div class="contact">
-        <h2>Contact</h2>
-        <p><strong>Developer:</strong> Enes Kaya</p>
-        <p><strong>Email:</strong> <a href="mailto:Enes.kaya95ek@gmail.com">Enes.kaya95ek@gmail.com</a></p>
-        <p><strong>Support:</strong> <a href="mailto:Enes.kaya95ek@gmail.com">Enes.kaya95ek@gmail.com</a></p>
-    </div>
-
-    <footer>
-        <p>&copy; 2026 Enes Kaya. All rights reserved.</p>
-        <p><a href="/app-ads.txt" style="color:#999;">app-ads.txt</a> &middot; <a href="https://htmlpreview.github.io/?https://gist.githubusercontent.com/eneskaya96/96060e4e1c7a5f5053000c9f619c7432/raw/privacy-policy.html" style="color:#999;">Privacy Policy</a></p>
-    </footer>
+<header class="hero" id="hero">
+  <div class="top"><b>ASEN Games</b><nav><a href="#games">Games</a><a href="#contact">Contact</a></nav></div>
+  <h1>Pick a game up and throw it.</h1>
+  <p class="sub">17 small mobile games by Enes Kaya. Fling the icons, or tap one to jump to its game.</p>
+  <div id="pile"><a class="ic" href="#glass" aria-label="Glass Demolish" draggable="false"><img src="site/i-glass.webp" alt="" draggable="false"></a><a class="ic" href="#army" aria-label="Army Split" draggable="false"><img src="site/i-army.webp" alt="" draggable="false"></a><a class="ic" href="#boat" aria-label="Boat Physics Lab" draggable="false"><img src="site/i-boat.webp" alt="" draggable="false"></a><a class="ic" href="#bouncy" aria-label="Bouncy Bus" draggable="false"><img src="site/i-bouncy.webp" alt="" draggable="false"></a><a class="ic" href="#junction" aria-label="Bus Junction" draggable="false"><img src="site/i-junction.webp" alt="" draggable="false"></a><a class="ic" href="#descent" aria-label="First Descent" draggable="false"><img src="site/i-descent.webp" alt="" draggable="false"></a><a class="ic" href="#lift" aria-label="Elevator Route" draggable="false"><img src="site/i-lift.webp" alt="" draggable="false"></a><a class="ic" href="#engine" aria-label="Engine Challenge" draggable="false"><img src="site/i-engine.webp" alt="" draggable="false"></a><a class="ic" href="#tidy" aria-label="Everything in Its Place" draggable="false"><img src="site/i-tidy.webp" alt="" draggable="false"></a><a class="ic" href="#cube" aria-label="Pluck a Cube" draggable="false"><img src="site/i-cube.webp" alt="" draggable="false"></a><a class="ic" href="#kaan" aria-label="KAAN Ankara" draggable="false"><img src="site/i-kaan.webp" alt="" draggable="false"></a><a class="ic" href="#blockrush" aria-label="Block Rush Puzzle" draggable="false"><img src="site/i-blockrush.webp" alt="" draggable="false"></a><a class="ic" href="#knitwell" aria-label="KnitWell" draggable="false"><img src="site/i-knitwell.webp" alt="" draggable="false"></a><a class="ic" href="#magicsort" aria-label="Magic Sort Game" draggable="false"><img src="site/i-magicsort.webp" alt="" draggable="false"></a><a class="ic" href="#arrowdash" aria-label="Arrow Dash" draggable="false"><img src="site/i-arrowdash.webp" alt="" draggable="false"></a><a class="ic" href="#puzzlesnap" aria-label="PuzzleSnapp" draggable="false"><img src="site/i-puzzlesnap.webp" alt="" draggable="false"></a><a class="ic" href="#sudoku" aria-label="Sudoku M" draggable="false"><img src="site/i-sudoku.webp" alt="" draggable="false"></a></div>
+</header>
+<main>
+<section class="games" id="games" aria-label="New games">
+  <article class="tile full" id="glass" style="--bg:#0c1c22;--ink:#f4fbfc;--ac:#ffc93c;--f:glass">
+    <div class="say"><h2>Glass Demolish</h2><p>Drag to aim, let go, watch it shatter. 100 levels of glass and only a few steel balls.</p><div class="gos"><a class="go" href="https://play.google.com/store/apps/details?id=com.eneskaya.glassdemolish" aria-label="Glass Demolish on Google Play">Google Play</a><a class="go" href="https://apps.apple.com/app/glass-demolish/id6852032582" aria-label="Glass Demolish on the App Store">App Store</a></div></div>
+    <div class="phs n3"><img class="ph" src="site/glass-2.webp" alt="Glass Demolish screenshot" width="540" height="1080" loading="lazy"><img class="ph" src="site/glass-1.webp" alt="Glass Demolish screenshot" width="540" height="1080" loading="lazy"><img class="ph" src="site/glass-4.webp" alt="Glass Demolish screenshot" width="540" height="1080" loading="lazy"></div>
+  </article>
+  <article class="tile a" id="army" style="--bg:#1d4fc4;--ink:#fff;--ac:#ffc52e;--f:army">
+    <div class="say"><h2>Army Split</h2><p>Ten tin soldiers, one fork in the road. Split them, multiply them, beat the wind-up robot.</p><div class="gos"><a class="go" href="https://play.google.com/store/apps/details?id=com.eneskaya.armysplit" aria-label="Army Split on Google Play">Google Play</a></div></div>
+    <div class="phs n2"><img class="ph" src="site/army-1.webp" alt="Army Split screenshot" width="540" height="1080" loading="lazy"><img class="ph" src="site/army-2.webp" alt="Army Split screenshot" width="540" height="1080" loading="lazy"></div>
+  </article>
+  <article class="tile b" id="boat" style="--bg:#8fdbe3;--ink:#0b2f39;--ac:#f4511e;--f:boat">
+    <div class="say"><h2>Boat Physics Lab</h2><p>Load it. Rock it. Sink it. Every crate has weight and every wave counts.</p><div class="gos"><a class="go" href="https://play.google.com/store/apps/details?id=com.eneskaya.boatphysicslab" aria-label="Boat Physics Lab on Google Play">Google Play</a></div></div>
+    <div class="phs n1"><img class="ph" src="site/boat-2.webp" alt="Boat Physics Lab screenshot" width="540" height="1080" loading="lazy"></div>
+  </article>
+  <article class="tile b" id="bouncy" style="--bg:#ff5a36;--ink:#fff;--ac:#ffe04a;--f:fg">
+    <div class="say"><h2>Bouncy Bus</h2><p>Chubby toy buses that stretch, hop and land with a bounce.</p><div class="gos"><a class="go" href="https://play.google.com/store/apps/details?id=com.eneskaya.busdispatch" aria-label="Bouncy Bus on Google Play">Google Play</a></div></div>
+    <div class="phs n1"><img class="ph" src="site/bouncy-3.webp" alt="Bouncy Bus screenshot" width="540" height="1080" loading="lazy"></div>
+  </article>
+  <article class="tile a" id="junction" style="--bg:#ffc21a;--ink:#16181c;--ac:#c8201f;--f:fg">
+    <div class="say"><h2>Bus Junction</h2><p>The wrong people are at the front of the queue. One good tap can fill a whole row of buses.</p><div class="gos"><a class="go" href="https://play.google.com/store/apps/details?id=com.eneskaya.busjunction" aria-label="Bus Junction on Google Play">Google Play</a></div></div>
+    <div class="phs n2"><img class="ph" src="site/junction-1.webp" alt="Bus Junction screenshot" width="540" height="1080" loading="lazy"><img class="ph" src="site/junction-2.webp" alt="Bus Junction screenshot" width="540" height="1080" loading="lazy"></div>
+  </article>
+  <article class="tile full" id="descent" style="--bg:#d3e5f4;--ink:#11263d;--ac:#ff6a1f;--f:descent">
+    <div class="say"><h2>First Descent</h2><p>Snowboard down Erciyes, Uludağ, Palandöken, Sarıkamış and Kartalkaya. 39 real pistes, one finger.</p><div class="gos"><a class="go" href="https://play.google.com/store/apps/details?id=com.eneskaya.firstdescent" aria-label="First Descent on Google Play">Google Play</a></div></div>
+    <div class="phs n3"><img class="ph" src="site/descent-2.webp" alt="First Descent screenshot" width="540" height="1080" loading="lazy"><img class="ph" src="site/descent-1.webp" alt="First Descent screenshot" width="540" height="1080" loading="lazy"><img class="ph" src="site/descent-3.webp" alt="First Descent screenshot" width="540" height="1080" loading="lazy"></div>
+  </article>
+  <article class="tile a" id="lift" style="--bg:#ff9ec4;--ink:#2a1030;--ac:#7a1f5c;--f:lift">
+    <div class="say"><h2>Elevator Route</h2><p>Everyone is waiting for the lift. You decide where it stops.</p><div class="gos"><a class="go" href="https://play.google.com/store/apps/details?id=com.eneskaya.elevatorroute" aria-label="Elevator Route on Google Play">Google Play</a></div></div>
+    <div class="phs n2"><img class="ph" src="site/lift-4.webp" alt="Elevator Route screenshot" width="540" height="1080" loading="lazy"><img class="ph" src="site/lift-1.webp" alt="Elevator Route screenshot" width="540" height="1080" loading="lazy"></div>
+  </article>
+  <article class="tile b" id="engine" style="--bg:#1c5a44;--ink:#fbf3df;--ac:#f5b52e;--f:engine">
+    <div class="say"><h2>Engine Challenge</h2><p>Five cutaway engines, 100 tests, one gas pedal.</p><div class="gos"><a class="go" href="https://play.google.com/store/apps/details?id=com.eneskaya.enginechallenge" aria-label="Engine Challenge on Google Play">Google Play</a></div></div>
+    <div class="phs n1"><img class="ph" src="site/engine-1.webp" alt="Engine Challenge screenshot" width="540" height="1080" loading="lazy"></div>
+  </article>
+  <article class="tile b" id="tidy" style="--bg:#5b2a86;--ink:#fff;--ac:#ffb3d1;--f:tidy">
+    <div class="say"><h2>Everything in Its Place</h2><p>100 messy rooms. Every single thing has a home, and the cat will check.</p><div class="gos"><a class="go" href="https://play.google.com/store/apps/details?id=com.eneskaya.tidyhome" aria-label="Everything in Its Place on Google Play">Google Play</a></div></div>
+    <div class="phs n1"><img class="ph" src="site/tidy-2.webp" alt="Everything in Its Place screenshot" width="540" height="1080" loading="lazy"></div>
+  </article>
+  <article class="tile a" id="cube" style="--bg:#2fd0a5;--ink:#062f28;--ac:#062f28;--f:cube">
+    <div class="say"><h2>Pluck a Cube</h2><p>Spin it, pick a box and watch the cubes pour in. There is a surprise inside each object.</p><div class="gos"><a class="go" href="https://play.google.com/store/apps/details?id=com.eneskaya.cubeharvest" aria-label="Pluck a Cube on Google Play">Google Play</a></div></div>
+    <div class="phs n2"><img class="ph" src="site/cube-1.webp" alt="Pluck a Cube screenshot" width="540" height="1080" loading="lazy"><img class="ph" src="site/cube-2.webp" alt="Pluck a Cube screenshot" width="540" height="1080" loading="lazy"></div>
+  </article>
+  <article class="tile wide" id="kaan" style="--bg:#2b2350;--ink:#fff;--ac:#ffb14a;--f:kaan">
+    <img class="sky" src="site/kaan-wide.webp" alt="A jet over Anıtkabir at sunset in KAAN Ankara" loading="lazy"><div class="say"><h2>KAAN Ankara</h2><p>Free flight over Ankara by day, at sunset or at night. The game is in Turkish.</p><div class="gos"><a class="go" href="https://play.google.com/store/apps/details?id=com.eneskaya.kaanankara" aria-label="KAAN Ankara on Google Play">Google Play</a></div></div>
+    
+  </article>
+</section>
+<section class="more"><h2>Older, still fun</h2><ul>
+<li id="blockrush"><a href="https://apps.apple.com/app/block-rush-puzzle/id6760626142"><img src="site/i-blockrush.webp" alt="" width="256" height="256" loading="lazy"><span><b>Block Rush Puzzle</b>Drag pieces, clear rows, beat the clock.</span></a></li>
+<li id="knitwell"><a href="https://apps.apple.com/app/knitwell-cozy-puzzle-game/id6761546746"><img src="site/i-knitwell.webp" alt="" width="256" height="256" loading="lazy"><span><b>KnitWell</b>Match yarn colors and fill cozy patterns.</span></a></li>
+<li id="magicsort"><a href="https://apps.apple.com/app/magic-sort-game/id6760911538"><img src="site/i-magicsort.webp" alt="" width="256" height="256" loading="lazy"><span><b>Magic Sort Game</b>Pour and sort across 500 underwater levels.</span></a></li>
+<li id="arrowdash"><a href="https://apps.apple.com/app/arrow-dash/id6761665063"><img src="site/i-arrowdash.webp" alt="" width="256" height="256" loading="lazy"><span><b>Arrow Dash</b>Tap glowing arrows to clear 320 grids.</span></a></li>
+<li id="puzzlesnap"><a href="https://apps.apple.com/app/puzzlesnapp/id6761785378"><img src="site/i-puzzlesnap.webp" alt="" width="256" height="256" loading="lazy"><span><b>PuzzleSnapp</b>Slide and snap cards through four seasons.</span></a></li>
+<li id="sudoku"><a href="https://apps.apple.com/app/sudoku-m/id6761299359"><img src="site/i-sudoku.webp" alt="" width="256" height="256" loading="lazy"><span><b>Sudoku M</b>Calm Sudoku with daily puzzles.</span></a></li>
+</ul></section>
+</main>
+<section class="hi" id="contact"><h2>Say hello</h2><p>Found a bug, stuck on a level or have an idea for the next game? Write to Enes Kaya, who makes all of them.</p><a class="mail" href="mailto:Enes.kaya95ek@gmail.com">Enes.kaya95ek@gmail.com</a>
+<footer><span>&copy; 2026 Enes Kaya</span><a href="/app-ads.txt">app-ads.txt</a><a href="https://htmlpreview.github.io/?https://gist.githubusercontent.com/eneskaya96/96060e4e1c7a5f5053000c9f619c7432/raw/privacy-policy.html">Privacy Policy</a></footer></section>
+<script src="site/matter.min.js"></script>
+<script>
+(()=>{
+const hero=document.getElementById('hero'),els=[...document.querySelectorAll('.ic')],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const size=()=>Math.round(Math.max(66,Math.min(156,Math.sqrt(hero.clientWidth*hero.clientHeight)*.122)));
+let s=size();hero.style.setProperty('--s',s+'px');
+const jump=e=>{const t=document.querySelector(e.getAttribute('href'));t.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});t.classList.remove('hit');setTimeout(()=>t.classList.add('hit'),calm?0:650)};
+els.forEach(e=>e.addEventListener('click',v=>{v.preventDefault();if(!e.moved||v.detail===0)jump(e)}));
+if(calm||!window.Matter){hero.classList.add('still');return}
+const {Engine,Bodies,Body,Composite}=Matter,en=Engine.create();en.gravity.y=1.25;let W,H,walls=[];
+const room=()=>{W=hero.clientWidth;H=hero.clientHeight;Composite.remove(en.world,walls);const o={isStatic:true,friction:.6};walls=[Bodies.rectangle(W/2,H+100,W*3,200,o),Bodies.rectangle(-100,H/2-2000,200,H+4400,o),Bodies.rectangle(W+100,H/2-2000,200,H+4400,o)];Composite.add(en.world,walls)};
+room();
+const bodies=els.map((e,i)=>{const b=Bodies.rectangle(s+Math.random()*(W-2*s),-s-i*s*.75,s,s,{chamfer:{radius:s*.22},restitution:.42,friction:.35,density:.002,angle:Math.random()*2-1});return b});
+Composite.add(en.world,bodies);
+addEventListener('resize',()=>{if(hero.clientWidth===W&&Math.abs(hero.clientHeight-H)<90)return;const n=size();if(n!==s){bodies.forEach(b=>Body.scale(b,n/s,n/s));s=n;hero.style.setProperty('--s',s+'px')}room();bodies.forEach(b=>{if(b.position.x>W-s/2||b.position.y>H)Body.setPosition(b,{x:Math.min(b.position.x,W-s),y:Math.min(b.position.y,H-s)})})});
+els.forEach((e,i)=>{const b=bodies[i];let g=null;
+ const at=v=>{const r=hero.getBoundingClientRect();return{x:v.clientX-r.left,y:v.clientY-r.top}};
+ e.addEventListener('pointerdown',v=>{const p=at(v);e.setPointerCapture(v.pointerId);e.moved=false;g={p,ox:b.position.x-p.x,oy:b.position.y-p.y,sx:p.x,sy:p.y};b.grab=g;wake()});
+ e.addEventListener('pointermove',v=>{if(!g)return;g.p=at(v);if(Math.hypot(g.p.x-g.sx,g.p.y-g.sy)>8)e.moved=true});
+ const up=()=>{g=b.grab=null};e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up)});
+let last=0,on=false,seen=true;const wake=()=>{if(!on&&seen){on=true;last=0;requestAnimationFrame(tick)}};
+function tick(t){if(!seen){on=false;return}const n=last?Math.min(4,Math.max(1,Math.round((t-last)/8.33))):1;last=t;
+ for(let k=0;k<n;k++){for(const b of bodies){const g=b.grab;if(g){const x=Math.max(s/2,Math.min(W-s/2,g.p.x+g.ox)),y=Math.min(H-s/2,g.p.y+g.oy);let vx=(x-b.position.x)*.16,vy=(y-b.position.y)*.16;const m=Math.hypot(vx,vy),c=m>34?34/m:1;Body.setVelocity(b,{x:vx*c,y:vy*c});Body.setAngularVelocity(b,b.angularVelocity*.9)}}Engine.update(en,8.33)}
+ bodies.forEach((b,i)=>{if(b.position.y>H+s||b.position.x<-s||b.position.x>W+s){Body.setPosition(b,{x:W/2,y:-s});Body.setVelocity(b,{x:0,y:0})}els[i].style.transform=`translate(${b.position.x-s/2}px,${b.position.y-s/2}px) rotate(${b.angle}rad)`});requestAnimationFrame(tick)}
+new IntersectionObserver(r=>{seen=r[0].isIntersecting;wake()}).observe(hero);
+})();
+</script>
 </body>
 </html>
