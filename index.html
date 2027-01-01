@@ -60,7 +60,8 @@ img{display:block}a{color:inherit}
 .n3 .ph{top:12%;left:34%}.n3 .ph:nth-child(1){z-index:2;transform:rotate(-2deg)}.n3 .ph:nth-child(2){left:3%;top:27%;transform:rotate(-11deg)}.n3 .ph:nth-child(3){left:65%;top:24%;transform:rotate(8deg)}
 @media(hover:hover){.tile:hover .n1 .ph{transform:translateY(-26px) rotate(-3deg)}.tile:hover .n2 .ph:nth-child(1){transform:translateY(-14px) rotate(10deg)}.tile:hover .n2 .ph:nth-child(2){transform:translateY(-34px) rotate(-12deg)}.tile:hover .n3 .ph:nth-child(1){transform:translateY(-18px) rotate(1deg)}.tile:hover .n3 .ph:nth-child(2){transform:translate(-14px,-22px) rotate(-16deg)}.tile:hover .n3 .ph:nth-child(3){transform:translate(12px,-22px) rotate(13deg)}}
 .sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}.wide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#2b2350e6,#2b235099 28%,#2b235000 46%)}.wide .say{justify-content:flex-end;width:min(560px,100%)}
-.hi h2{font:900 clamp(34px,4.6vw,64px)/1 cube,sans-serif;letter-spacing:-.025em}
+.aph{padding:clamp(40px,6vw,80px) clamp(18px,4vw,56px) 12px}.aph p{margin-top:12px}#barefoot h2{font-size:clamp(34px,3.7vw,60px)}#pantry .go{color:#fff}
+.aph h2,.hi h2{font:900 clamp(34px,4.6vw,64px)/1 cube,sans-serif;letter-spacing:-.025em}
 .hi{background:#ffd21f;padding:clamp(48px,7vw,96px) clamp(18px,4vw,56px) 32px}.hi p{margin-top:16px;max-width:34em}.hi .mail{display:inline-block;margin-top:22px;font-size:clamp(19px,2.6vw,34px);font-weight:700;text-underline-offset:6px;overflow-wrap:anywhere}
 footer{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:clamp(48px,7vw,96px);font-size:16px}
 .hit{animation:hit .7s}@keyframes hit{30%{transform:scale(1.025)}}
@@ -69,7 +70,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:clamp(48px,7vw,96px);
  .hero{min-height:620px}
  .games{gap:12px;padding:12px}
  .tile,.tile.a,.tile.b,.tile.full,.tile.wide{grid-column:1/-1;height:auto;display:block;border-radius:28px}
- .say,.tile.full .say,.tile.a .say,.tile.b .say{width:100%;padding:28px 24px 0}.tile h2,.tile.full h2{font-size:clamp(44px,13vw,72px)}#glass h2{font-size:clamp(34px,10.2vw,58px)}#engine h2{font-size:clamp(38px,11.5vw,64px)}#descent h2,#kaan h2,#boat h2{font-size:clamp(60px,18.5vw,110px)}#tidy h2{font-size:clamp(40px,12vw,68px)}#sudoku h2,#puzzlesnap h2,#knitwell h2{font-size:clamp(46px,14vw,76px)}
+ .say,.tile.full .say,.tile.a .say,.tile.b .say{width:100%;padding:28px 24px 0}.tile h2,.tile.full h2{font-size:clamp(44px,13vw,72px)}#glass h2{font-size:clamp(34px,10.2vw,58px)}#engine h2{font-size:clamp(38px,11.5vw,64px)}#descent h2,#kaan h2,#boat h2{font-size:clamp(60px,18.5vw,110px)}#tidy h2{font-size:clamp(40px,12vw,68px)}#barefoot h2{font-size:clamp(44px,13vw,72px)}#sudoku h2,#puzzlesnap h2,#knitwell h2{font-size:clamp(46px,14vw,76px)}
  .phs,.full .phs,.b .phs{position:relative;width:100%;height:min(98vw,470px);margin-top:30px}
  .ph{width:min(48vw,240px)}.n1 .ph{left:26%;top:3%}.n2 .ph:nth-child(1){right:8%;top:4%}.n2 .ph:nth-child(2){right:47%;top:15%}.n3 .ph{left:26%;top:3%}.n3 .ph:nth-child(2){left:-7%;top:14%}.n3 .ph:nth-child(3){left:60%;top:13%}
  .tile.wide{height:620px;display:flex}.wide .say{padding-bottom:28px}.wide::after{background:linear-gradient(0deg,#2b2350 24%,#2b235000 62%)}.sky{object-position:59% 50%;height:78%}
@@ -79,7 +80,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:clamp(48px,7vw,96px);
 </head>
 <body>
 <header class="hero" id="hero">
-  <div class="top"><b>ASEN Games</b><nav><a href="#games">Games</a><a href="#contact">Contact</a></nav></div>
+  <div class="top"><b>ASEN Games</b><nav><a href="#games">Games</a><a href="#apps">Apps</a><a href="#contact">Contact</a></nav></div>
   <h1>Pick a game up and throw it.</h1>
   <p class="sub">20 small mobile games by Enes Kaya. Fling the icons, or tap one to jump to its game.</p>
   <div id="pile"><a class="ic" href="#glass" aria-label="Glass Demolish" draggable="false"><img src="site/i-glass.webp" alt="" draggable="false"></a><a class="ic" href="#army" aria-label="Army Split" draggable="false"><img src="site/i-army.webp" alt="" draggable="false"></a><a class="ic" href="#boat" aria-label="Boat Physics Lab" draggable="false"><img src="site/i-boat.webp" alt="" draggable="false"></a><a class="ic" href="#bouncy" aria-label="Bouncy Bus" draggable="false"><img src="site/i-bouncy.webp" alt="" draggable="false"></a><a class="ic" href="#junction" aria-label="Bus Junction" draggable="false"><img src="site/i-junction.webp" alt="" draggable="false"></a><a class="ic" href="#descent" aria-label="First Descent" draggable="false"><img src="site/i-descent.webp" alt="" draggable="false"></a><a class="ic" href="#cap" aria-label="Bottle Cap Race" draggable="false"><img src="site/i-cap.webp" alt="" draggable="false"></a><a class="ic" href="#ddakji" aria-label="Ddakji Flip" draggable="false"><img src="site/i-ddakji.webp" alt="" draggable="false"></a><a class="ic" href="#quilles" aria-label="Quilles 3D" draggable="false"><img src="site/i-quilles.webp" alt="" draggable="false"></a><a class="ic" href="#lift" aria-label="Elevator Route" draggable="false"><img src="site/i-lift.webp" alt="" draggable="false"></a><a class="ic" href="#engine" aria-label="Engine Challenge" draggable="false"><img src="site/i-engine.webp" alt="" draggable="false"></a><a class="ic" href="#tidy" aria-label="Everything in Its Place" draggable="false"><img src="site/i-tidy.webp" alt="" draggable="false"></a><a class="ic" href="#cube" aria-label="Pluck a Cube" draggable="false"><img src="site/i-cube.webp" alt="" draggable="false"></a><a class="ic" href="#kaan" aria-label="KAAN Ankara" draggable="false"><img src="site/i-kaan.webp" alt="" draggable="false"></a><a class="ic" href="#blockrush" aria-label="Block Rush Puzzle" draggable="false"><img src="site/i-blockrush.webp" alt="" draggable="false"></a><a class="ic" href="#arrowdash" aria-label="Arrow Dash" draggable="false"><img src="site/i-arrowdash.webp" alt="" draggable="false"></a><a class="ic" href="#knitwell" aria-label="KnitWell" draggable="false"><img src="site/i-knitwell.webp" alt="" draggable="false"></a><a class="ic" href="#magicsort" aria-label="Magic Sort Game" draggable="false"><img src="site/i-magicsort.webp" alt="" draggable="false"></a><a class="ic" href="#puzzlesnap" aria-label="PuzzleSnapp" draggable="false"><img src="site/i-puzzlesnap.webp" alt="" draggable="false"></a><a class="ic" href="#sudoku" aria-label="Sudoku M" draggable="false"><img src="site/i-sudoku.webp" alt="" draggable="false"></a></div>
@@ -167,9 +168,19 @@ footer{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:clamp(48px,7vw,96px);
     <div class="phs n1"><img class="ph" src="site/sudoku-0.webp" alt="Sudoku M screenshot" width="540" height="1170" loading="lazy"></div>
   </article>
 </section>
+<section id="apps" aria-labelledby="apps-h"><div class="aph"><h2 id="apps-h">Not games, just handy</h2><p>Two small apps by the same person.</p></div><div class="games">
+  <article class="tile a" id="barefoot" style="--bg:#a3441b;--ink:#fff6e6;--ac:#ffe3b0;--f:tidy">
+    <div class="say"><h2>Barefoot Walk Diary</h2><p>Start with one tap, walk, and watch the footprints fill your month. Large, clear text.</p><div class="gos"><a class="go" href="https://play.google.com/store/apps/details?id=com.eneskaya.barefootdiary" aria-label="Barefoot Walk Diary on Google Play">Google Play</a></div></div>
+    <div class="phs n2"><img class="ph" src="site/barefoot-4.webp" alt="Barefoot Walk Diary screenshot" width="540" height="1080" loading="lazy"><img class="ph" src="site/barefoot-1.webp" alt="Barefoot Walk Diary screenshot" width="540" height="1080" loading="lazy"></div>
+  </article>
+  <article class="tile b" id="pantry" style="--bg:#c9dcd3;--ink:#2c1a12;--ac:#b8301d;--f:tidy">
+    <div class="say"><h2>Pantry Cook</h2><p>Tick the ingredients you have and see what you can cook.</p><div class="gos"><a class="go" href="/pantry-cook/" aria-label="Open Pantry Cook in your browser">Open in browser</a></div></div>
+    <div class="phs n1"><img class="ph" src="site/pantry-1.webp" alt="Pantry Cook screenshot" width="540" height="1080" loading="lazy"></div>
+  </article>
+</div></section>
 </main>
 <section class="hi" id="contact"><h2>Say hello</h2><p>Found a bug, stuck on a level or have an idea for the next game? Write to Enes Kaya, who makes all of them.</p><a class="mail" href="mailto:Enes.kaya95ek@gmail.com">Enes.kaya95ek@gmail.com</a>
-<footer><span>&copy; 2026 Enes Kaya</span><a href="/app-ads.txt">app-ads.txt</a><a href="https://htmlpreview.github.io/?https://gist.githubusercontent.com/eneskaya96/96060e4e1c7a5f5053000c9f619c7432/raw/privacy-policy.html">Privacy Policy</a></footer></section>
+<footer><span>&copy; 2027 Enes Kaya</span><a href="/app-ads.txt">app-ads.txt</a><a href="https://htmlpreview.github.io/?https://gist.githubusercontent.com/eneskaya96/96060e4e1c7a5f5053000c9f619c7432/raw/privacy-policy.html">Privacy Policy</a></footer></section>
 <script src="site/matter.min.js"></script>
 <script>
 (()=>{
